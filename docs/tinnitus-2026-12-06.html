@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tinnitus Brain &middot; 耳鳴研究文獻日報 &middot; 2026年12月6日</title>
+<meta name="description" content="2026年12月6日 耳鳴研究文獻日報，由 AI 自動彙整 PubMed 最新耳鳴、聽覺神經科學論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .utility-reason { font-size: 12.5px !important; color: var(--accent) !important; opacity: 0.85; margin-top: 8px; }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 32px; animation: fadeUp 0.5s ease 0.3s both; }
+  .links-banner .link-row { display: flex; gap: 12px; margin-bottom: 10px; }
+  .links-banner a { flex: 1; display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 20px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .links-banner a:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .links-banner .link-icon { font-size: 24px; flex-shrink: 0; }
+  .links-banner .link-text { font-size: 14px; font-weight: 600; }
+  .links-banner .link-arrow { font-size: 16px; color: var(--accent); font-weight: 700; margin-left: auto; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .links-banner .link-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">👂</div>
+    <div class="header-text">
+      <h1>Tinnitus Brain &middot; 耳鳴研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月6日</span>
+        <span class="badge badge-count">📊 43 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於針對耳鳴與聽力障礙的多模態治療、生物標誌物與影像診斷進展，涵蓋了從膳食療法、神經調節到流行病學特徵的跨領域研究，特別是針對噪音誘發聽損之保護機制、經顱神經刺激與腦部影像在診斷中的應用。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🩺</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Silent Cardiac Progression in a Woman With Fabry Disease Despite Normal Baseline CMR</h3>
+          <p class="journal-source">JACC. Case reports &middot; Silent Cardiac Progression in a Woman With Fabry Disease Despite Normal Baseline CMR</p>
+          <p>Fabry disease in women may progress silently even with normal baseline cardiac MRI; new symptoms like tinnitus and constipation should prompt repeat CMR and reassessment for enzyme replacement therapy.</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">39-year-old woman with genetically confirmed Fabry disease</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">enzyme replacement therapy initiated after symptom development</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">normal baseline CMR in 2022 vs follow-up CMR in 2025</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">delayed cardiac involvement revealed by increased LV wall thickness and new gadolinium enhancement</span></div>
+            </div>
+          <p class="utility-reason">💡 提醒醫師在面對婦女患者出現聽覺症狀時，需考慮罕見代謝病並進行進一步影像確認，而非依賴單次正常檢查</p>
+          <div class="card-footer">
+            <span class="tag">神經調節</span><span class="tag">流行病學</span><span class="tag">客觀性耳鳴</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42925295/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Transverse sinus dominance predicts outcome after venous sinus stenting for pulsatile tinnitus</h3>
+          <p class="journal-source">European radiology &middot; Transverse sinus dominance predicts outcome after venous sinus stenting for pulsatile tinnitus</p>
+          <p>Balanced transverse sinus dominance is strongly associated with complete resolution of pulsatile tinnitus after venous sinus stenting, providing a non-invasive imaging biomarker for patient selection and expectation management.</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">58 patients with unilateral pulsatile tinnitus undergoing venous sinus stenting</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">venous sinus stenting</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">balanced vs non-balanced transverse sinus dominance</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">favorable outcome (THI ≤16) at 3 months: 0% in non-balanced vs 100% in balanced group</span></div>
+            </div>
+          <p class="utility-reason">💡 為了精準篩選接受血管 stenting 手術的病人，透過 CTV/MRV 評估橫鼻竇主導性可預測治療成功率，避免不必要的手術風險</p>
+          <div class="card-footer">
+            <span class="tag">耳鳴機制</span><span class="tag"> pulsatile 耳鳴</span><span class="tag">影像診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42622886/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>In-Ear Transcranial Alternating Current Stimulation: Auditory Perception and Side Effects Depend on Electrode Montage, Frequency, and Direct Current-Offset</h3>
+          <p class="journal-source">Neuromodulation: journal of the International Neuromodulation Society &middot; In-Ear Transcranial Alternating Current Stimulation: Auditory Perception and Side Effects Depend on Electrode Montage, Frequency, and Direct Current-Offset</p>
+          <p>tACS between 250 Hz and 2000 Hz reliably elicits auditory impressions in healthy subjects; severity of side effects like phosphenes depends on stimulation parameters, providing a foundation for safe device development for chronic tinnitus.</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">participants with healthy hearing</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">in-ear tACS at various frequencies and electrode montages</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">different frequencies (250-2000 Hz) and with/without DC-offset</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">auditory impressions elicited safely; side effects manageable with parameter optimization</span></div>
+            </div>
+          <p class="utility-reason">💡 為了未來開發非侵入性聲音治療裝置，需先確認刺激參數的安全性與感知效果，避免不適副作用</p>
+          <div class="card-footer">
+            <span class="tag">聲音治療</span><span class="tag">神經調節</span><span class="tag">tACS</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42573546/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🎧</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Tinnitus Burden Predicts Domain-Specific Quality of Life After Cochlear Implantation</h3>
+          <p class="journal-source">Otology & neurotology &middot; Tinnitus Burden Predicts Domain-Specific Quality of Life After Cochlear Implantation</p>
+          <p>Persistent tinnitus burden after cochlear implantation is independently associated with poorer quality of life across emotional, social, and communication domains, highlighting the need for tinnitus management in CI candidates.</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">181 adult cochlear implant recipients</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">cochlear implantation</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">pre vs post implantation tinnitus burden</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">greater persistent tinnitus burden associated with poorer emotional and social functioning outcomes</span></div>
+            </div>
+          <p class="utility-reason">💡 在人群中識別出有高額耳鳴負擔的聽植入候選人，應優先提供耳鳴輔導與心理支持，以提升手術後生活品質</p>
+          <div class="card-footer">
+            <span class="tag">聽力損失</span><span class="tag">認知行為治療</span><span class="tag">生活品質</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42671881/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🍊</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>The impact of naringenin on social interaction deficits induced by a tinnitus model with respect to hippocampal BDNF and TrkB proteins expression</h3>
+          <p class="journal-source">IBRO neuroscience reports &middot; The impact of naringenin on social interaction deficits induced by a tinnitus model with respect to hippocampal BDNF and TrkB proteins expression</p>
+          <p>Naringenin restores social memory and hippocampal BDNF/TrkB downregulation induced by tinnitus in rats, suggesting a potential nutritional intervention for tinnitus-related cognitive impairment.</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">rats with sodium salicylate-induced tinnitus</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">naringenin administration</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">salicylate vs naringein + salicylate</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">restored sociability, social memory, and hippocampal BDNF/TrkB expression</span></div>
+            </div>
+          <p class="utility-reason">💡 探討天然化合物在治療耳鳴誘導的認知障礙方面的潛力，可能為未來提供輔助營養治療選項</p>
+          <div class="card-footer">
+            <span class="tag">營養</span><span class="tag">抗氧化</span><span class="tag">認知功能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43105840/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🤖</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Artificial Intelligence in Tinnitus Care: From Algorithmic Promise to Clinical Trust</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America &middot; From Algorithmic Promise to Clinical Trust: Artificial Intelligence in Tinnitus Care</p>
+          <p>AI clinical readiness for tinnitus care is mapped using a pragmatic ladder; three published models are evaluated with red flags for clinicians, emphasizing the need for external validation and rigorous reporting before bedside implementation.</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">tinnitus patients and clinicians</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">AI-based clinical decision support systems</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">different AI models and validation status</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">assessment of clinical readiness and reliability of AI tools in tinnitus management</span></div>
+            </div>
+          <p class="utility-reason">💡 提醒醫療團隊在導入 AI 決策支援系統前，必須檢視其驗證程度與報告標準，以避免臨床誤用</p>
+          <div class="card-footer">
+            <span class="tag">人工智慧</span><span class="tag">臨床決策支援</span><span class="tag">風險評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126796/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🩹</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Nutritional metabolism regulation combined with percutaneous vagus nerve stimulation for the treatment of chronic subjective tinnitus</h3>
+          <p class="journal-source">Archives of physiology and biochemistry &middot; Nutritional metabolism regulation combined with percutaneous vagus nerve stimulation for the treatment of chronic subjective tinnitus: clinical application of personalised incisional music combined with nutritional health</p>
+          <p>taVNS combined with personalized notch music training shows significant therapeutic effect and good safety for chronic subjective tinnitus; integrating metabolic health prevention measures provides a good internal environment for neural plasticity repair.</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">120 patients with chronic subjective tinnitus</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">percutaneous vagus nerve stimulation + personalized notch music training</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">combined group vs control group</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">significant reduction in tinnitus severity with good safety profile</span></div>
+            </div>
+          <p class="utility-reason">💡 為了提供多元化的保守治療選項，taVNS+個人化減音音樂訓練證實可顯著改善慢性主觀性耳鳴患者症狀，且安全性良好</p>
+          <div class="card-footer">
+            <span class="tag">神經調節</span><span class="tag">聲音治療</span><span class="tag">生活方式</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43142303/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">🖥️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Clinical Impact of a Delayed-Contrast Inner Ear MRI: A Prospective Single-Institution Health-System Evaluation</h3>
+          <p class="journal-source">AJNR. American journal of neuroradiology &middot; Clinical Impact of a Delayed-Contrast Inner Ear MRI: A Prospective Single-Institution Health-System Evaluation</p>
+          <p>Delayed-contrast inner ear MRI changed diagnostic pathways in 44.8% of suspected Ménière disease patients, reclassifying 25.7% to probable MD and 15.2% to vestibular migraine, supporting its role as a confirmatory test.</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">105 patients with suspected endolymphatic hydrops</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">4-hour delayed 3D-FLAIR MRI after half-dose gadopiclenol</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">imaged vs not imaged diagnostic pathway</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">actionable results in 47/105 patients; NNI 2.23; reclassification of MD and VM</span></div>
+            </div>
+          <p class="utility-reason">💡 影像診斷技術的進展可顯著提升疑似梅尼埃病患者的診斷精確度，減少不必要的侵入性檢查</p>
+          <div class="card-footer">
+            <span class="tag">影像診斷</span><span class="tag">梅尼埃病</span><span class="tag">確認性檢查</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43119466/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🐝</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Dietary Intake of Enzymatically Processed Bee Larvae Mitigates Progressive Noise-Induced Hearing Impairment in Mice</h3>
+          <p class="journal-source">Journal of medicinal food</p>
+          <p> enzymatically processed bee larvae exert protective effects against noise-induced hearing loss via antioxidant activity and reduction of oxidative stress in the inner ear.</p>
+          <div class="card-footer">
+            <span class="tag">耳鳴機制</span><span class="tag">聽力損失</span><span class="tag">抗氧化</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42740319/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Prevalence, Characteristics, and Associated Factors of Tinnitus in Lebanon, Jordan, and Syria: A Multinational Cross-Sectional Study</h3>
+          <p class="journal-source">Journal of epidemiology and global health</p>
+          <p>Overall tinnitus prevalence was 42.3% across the three Middle Eastern countries, with higher odds associated with female sex, family history, dizziness, hearing impairment, ear infections, depression, hypertension, head/neck trauma, and loud noise exposure.</p>
+          <div class="card-footer">
+            <span class="tag">流行病學</span><span class="tag">リスク因子</span><span class="tag">tinnitus</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43123437/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>"It's a Tumor Until Proven Otherwise"?? Rethinking Management of Asymmetrical Sensorineural Hearing Loss in the Pacific Islands</h3>
+          <p class="journal-source">Ear, nose, & throat journal</p>
+          <p>No abstract provided; keywords include schwannoma, sudden sensorineural hearing loss, and tinnitus, suggesting a clinical focus on ruling out cerebellopontine angle tumors in asymmetric hearing loss.</p>
+          <div class="card-footer">
+            <span class="tag">聽力損失</span><span class="tag">腫瘤篩檢</span><span class="tag">dizziness</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118232/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧒</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Prevalence of hearing loss and tinnitus after childhood cancer treatment: a Danish nationwide registry-based study</h3>
+          <p class="journal-source">Acta oto-laryngologica</p>
+          <p>5.7% of childhood cancer survivors developed auditory late effects; risk was higher in younger patients, those with malignant neoplasms, and those receiving high-dose chemotherapy at a young age.</p>
+          <div class="card-footer">
+            <span class="tag">聽力損失</span><span class="tag">兒少耳鳴</span><span class="tag">晚期副作用</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42690037/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Impact of Treatment Intensity on Quality of Life in Patients With Metastatic Testicular Cancer</h3>
+          <p class="journal-source">Andrology</p>
+          <p>Tinnitus was among the most frequent treatment-related symptoms in testicular cancer survivors, particularly among those receiving multiple lines of chemotherapy, though overall quality of life remained comparable to age-matched norms.</p>
+          <div class="card-footer">
+            <span class="tag">tinnitus</span><span class="tag">生活品質</span><span class="tag">化療副作用</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42338403/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Auditory cortical hemodynamic responses and their relationship to subjective tinnitus distress measured by functional near-infrared spectroscopy</h3>
+          <p class="journal-source">PloS one</p>
+          <p>fNIRS revealed elevated auditory cortical hemodynamic activity during silence in tinnitus participants; baseline connectivity was elevated in occipito-parietal regions, and post-stimulus connectivity changes were observed in frontoparietal and temporal regions.</p>
+          <div class="card-footer">
+            <span class="tag">神經成像</span><span class="tag">主觀耳鳴</span><span class="tag">功能性近紅外光譜</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118205/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Safety and efficacy of SPI-1005 for prevention of tobramycin-induced ototoxicity in cystic fibrosis: A phase 2 trial</h3>
+          <p class="journal-source">Journal of cystic fibrosis</p>
+          <p>SPI-1005 (ebselen) significantly reduced ototoxicity by ASHA criteria at 400 and 600 mg doses; also showed statistically significant reductions in nephrotoxicity, supporting further evaluation as a protective therapy against aminoglycoside toxicities.</p>
+          <div class="card-footer">
+            <span class="tag">聽力損失</span><span class="tag">ototoxicity</span><span class="tag">nephrotoxicity</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43113436/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔍</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Monitoring Hearing Function in Patients With Sporadic Vestibular Schwannoma: A Feasibility Study to Inform a Future Randomized Controlled Trial</h3>
+          <p class="journal-source">Otology & neurotology</p>
+          <p>Feasibility of longitudinal hearing assessment in vestibular schwannoma patients under watch-and-wait or radiosurgery; key outcome measures (4FAPTA, DiN-SRT50) variance estimated for future RCT design.</p>
+          <div class="card-footer">
+            <span class="tag">聽力損失</span><span class="tag">前庭鞘瘤</span><span class="tag">聽力監測</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42727938/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩸</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>A case of objective, debilitating venous pulsatile tinnitus diagnosed and successfully treated by catheter angiography that was initially missed with CTA and MRI imaging</h3>
+          <p class="journal-source">Radiology case reports</p>
+          <p>Catheter angiography confirmed right transverse sinus stenosis in a patient with pulsatile tinnitus initially read as normal on CTA and MRI; successful angioplasty and stenting resolved tinnitus completely.</p>
+          <div class="card-footer">
+            <span class="tag"> pulsatile 耳鳴</span><span class="tag">影像診斷</span><span class="tag">血管 stenting</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43140399/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦷</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Can Tinnitus Patients 'Hear' Their Temporomandibular Disorder Pain? A Proof-of-Concept Study</h3>
+          <p class="journal-source">International archives of otorhinolaryngology</p>
+          <p>Tinnitus somatic modulation was associated with heightened auditory sensitivity and somatosensory changes; quality of life was impaired across all symptomatic groups, with anxiety being moderate to severe.</p>
+          <div class="card-footer">
+            <span class="tag">體感耳鳴</span><span class="tag">顳顎關節</span><span class="tag">焦慮</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43129847/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤕</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Persistent Aural-Muscular Dysfunction Syndrome (PAMDS)</h3>
+          <p class="journal-source">The Laryngoscope</p>
+          <p>PAMDS characterized by chronic aural fullness, episodic clicking/rumbling, and autophony; proposed diagnostic criteria emphasize neuromuscular dysfunction of mastication, palate, and Eustachian tube, with likely sensory sensitization and anxiety involvement.</p>
+          <div class="card-footer">
+            <span class="tag">顳顎關節</span><span class="tag">aural fullness</span><span class="tag">神經肌肉功能障礙</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133962/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Sound-Paired Vagus Nerve Stimulation for Tinnitus: A Safety and Feasibility Trial</h3>
+          <p class="journal-source">Neuromodulation: journal of the International Neuromodulation Society</p>
+          <p>VNS paired with tinnitus-matched sound was safe and feasible; exploratory analyses suggested possible reductions in tinnitus unpleasantness, anxiety, and sleep dysfunction in the delayed stimulation group.</p>
+          <div class="card-footer">
+            <span class="tag">神經調節</span><span class="tag">聲音治療</span><span class="tag">tinnitus</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42730729/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👂</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Extremely High-Riding Jugular Bulb With Conductive Hearing Loss Presenting as a Mass Posterior to the Tympanic Membrane</h3>
+          <p class="journal-source">Ear, nose, & throat journal</p>
+          <p>Dehiscent sigmoid plate with jugular bulb protruding into middle ear contacting stapes; highlights importance of recognizing high-riding jugular bulb before myringotomy or surgical intervention.</p>
+          <div class="card-footer">
+            <span class="tag">conductive hearing loss</span><span class="tag">anatomical variant</span><span class="tag">surgical planning</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42427291/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">✈️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Otitic Barotrauma Due to Eustachian Tube Dysfunction and Special Considerations in At-Risk Populations</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America</p>
+          <p>Otitic barotrauma highly prevalent among divers and aircrew; management includes prevention, conservative treatment, and balloon dilation of Eustachian tube for recurrent cases.</p>
+          <div class="card-footer">
+            <span class="tag">eustachian tube dysfunction</span><span class="tag">dysbarism</span><span class="tag">hearing loss</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42457460/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Early improvement of headache and pulsatile tinnitus after transverse sinus stenting for symptomatic stenosis</h3>
+          <p class="journal-source">Journal of clinical neuroscience</p>
+          <p>Transverse venous sinus stenting significantly reduced venous pressure gradients and improved/pulsatile tinnitus in 90% of patients and headache in 72%, supporting VSS as a viable therapeutic option for symptomatic transverse sinus stenosis.</p>
+          <div class="card-footer">
+            <span class="tag"> pulsatile 耳鳴</span><span class="tag">血管 stenting</span><span class="tag">headache</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118809/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Neuroinflammation and Tinnitus: Human Evidence and Clinical Implications</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America</p>
+          <p>Neuroinflammation may function as a connecting node linking auditory injury, immune-metabolic dysregulation, oxidative stress, lipid biology, microbiome changes, and neuropsychiatric comorbidity to central auditory pathology underlying tinnitus; supports careful clinical phenotyping and biomarker-guided trials.</p>
+          <div class="card-footer">
+            <span class="tag">神經炎症</span><span class="tag">免疫代謝</span><span class="tag">氧化應激</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43119819/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Clinical Characteristics and Botulinum Toxin Treatment Outcomes in 20 Patients with Isolated Palatal Tremor</h3>
+          <p class="journal-source">Tremor and other hyperkinetic movements</p>
+          <p>Botulinum toxin injection into tensor veli palatini resulted in mean 51.1% subjective improvement in clicking tinnitus; transient adverse effects occurred in 9 patients; individualized dosing recommended.</p>
+          <div class="card-footer">
+            <span class="tag">點擊性耳鳴</span><span class="tag">肉毒桿菌毒素</span><span class="tag">腭肌功能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43141520/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>From Algorithmic Promise to Clinical Trust: Artificial Intelligence in Tinnitus Care</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America</p>
+          <p>Adapts a pragmatic clinical readiness ladder to tinnitus, maps reporting standards onto it, applies criteria to 3 published models, and distils practical red flags for clinicians regarding AI implementation in tinnitus care.</p>
+          <div class="card-footer">
+            <span class="tag">人工智慧</span><span class="tag">臨床決策支援</span><span class="tag">風險評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126796/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Family history of misophonia and co-occurring neuropsychiatric conditions</h3>
+          <p class="journal-source">CNS spectrums</p>
+          <p>No abstract provided; suggests investigation into familial and psychiatric co-occurrence patterns in misophonia.</p>
+          <div class="card-footer">
+            <span class="tag">恐音症</span><span class="tag">精神共病</span><span class="tag">家族史</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43109213/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Clinical and Radiographic Outcomes of Fully Covered Versus Not Fully Covered Sigmoid Sinus Diverticulum in Venous Sinus Stenting for Pulsatile Tinnitus</h3>
+          <p class="journal-source">World neurosurgery</p>
+          <p>No significant difference in clinical efficacy (THI scores) or radiographic remodeling between fully and not fully covered diverticulum groups during venous sinus stenting for pulsatile tinnitus.</p>
+          <div class="card-footer">
+            <span class="tag"> pulsatile 耳鳴</span><span class="tag">血管 stenting</span><span class="tag">腦重塑</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126317/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Clinical Characteristics of Children and Adolescents With Misophonia</h3>
+          <p class="journal-source">Clinical pediatrics</p>
+          <p>Most prevalent triggers were eating sounds; most common responses were irritation/anger and anticipation anxiety; psychiatric comorbidity present in 27.4%; misophonia severity inversely related to quality of life in children/parents.</p>
+          <div class="card-footer">
+            <span class="tag">恐音症</span><span class="tag">兒童</span><span class="tag">質素生活</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42762067/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Regional Nerve Blocks for Middle Ear Surgery: A Systematic Review and Meta-Analysis of Randomized Controlled Trials With GRADE Assessment</h3>
+          <p class="journal-source">Otology & neurotology</p>
+          <p>Regional nerve blocks significantly reduced postoperative pain at 1, 12, and 24 hours, and reduced intraoperative remifentanil consumption and PONV incidence; adverse events including tinnitus were not significantly reduced.</p>
+          <div class="card-footer">
+            <span class="tag">麻醉</span><span class="tag">術後疼痛</span><span class="tag">神經阻斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42456058/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌡️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Intervention Outcomes for Meniere's Disease: An Umbrella Review</h3>
+          <p class="journal-source">The Laryngoscope</p>
+          <p>Intratympanic gentamicin showed highest vertigo control (89%) but carried mild hearing loss risk; intratympanic steroids offered modest benefit with fewer auditory risks; other treatments showed mixed or low-quality evidence.</p>
+          <div class="card-footer">
+            <span class="tag">梅尼埃病</span><span class="tag">vertigo</span><span class="tag">intratympanic therapy</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42420191/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🫡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Tinnitus among post-9/11 veterans: psychiatric comorbidity and associations with health and functional outcomes</h3>
+          <p class="journal-source">European journal of psychotraumatology</p>
+          <p>Tinnitus was common (67.5%) with substantial comorbidity with PTSD and TBI; tinnitus explained additional 1.9-3% variance in pain and functional impairment after accounting for PTSD and TBI.</p>
+          <div class="card-footer">
+            <span class="tag">退伍軍人</span><span class="tag">PTSD</span><span class="tag">functional impairment</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41746144/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Serum Levels of Prestin, Otoferlin, Connexin 26, and Stereocilin: A Biomarker Approach to Tinnitus</h3>
+          <p class="journal-source">Otolaryngology--head and neck surgery</p>
+          <p>Serum prestin levels were significantly higher in tinnitus subjects and remained significant after controlling for covariates; other proteins (otoferlin, CX26, stereocilin) did not distinguish tinnitus status.</p>
+          <div class="card-footer">
+            <span class="tag">生物標誌物</span><span class="tag">外髒細胞蛋白</span><span class="tag">prestin</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42605968/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👩</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Tinnitus, hyperacusis and somatic complaints in a diverse Norwegian clinical population: implications for assessment and rehabilitation</h3>
+          <p class="journal-source">Annals of medicine</p>
+          <p>Positive associations observed between somatic complaints and higher levels of tinnitus, hyperacusis, depression, and anxiety; somatic complaints more common among women and those from rehabilitation centres.</p>
+          <div class="card-footer">
+            <span class="tag">somatic complaints</span><span class="tag">hyperacusis</span><span class="tag">depression</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42402048/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Somatosensory Tinnitus: Recent Evidence, Diagnostic Controversies, and Clinical Implications</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America</p>
+          <p>Review synthesizes recent evidence on somatosensory tinnitus phenotype, mechanisms, prognosis, and treatment; favors a graded, multidimensional construct rather than a single subtype; personalized multidisciplinary treatment recommended.</p>
+          <div class="card-footer">
+            <span class="tag">體感耳鳴</span><span class="tag">顳顎關節</span><span class="tag">物理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126795/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Efficacy and safety of intracochlear corticosteroid delivery as salvage therapy for complete sudden sensorineural hearing loss</h3>
+          <p class="journal-source">Hearing research</p>
+          <p>Intracochlear corticosteroid delivery (triamcinolone, dexamethasone) significantly better hearing improvement than intratympanic control in complete ISSNHL; mild transient adverse events reported.</p>
+          <div class="card-footer">
+            <span class="tag">突發性聽力喪失</span><span class="tag">內耳類固醇</span><span class="tag">救療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42822221/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🖥️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Differentiating Vestibular Migraine from Ménière Disease: A Prospective Study of Clinical, Audiometric, Vestibular, and Delayed Contrast-Enhanced MRI Features</h3>
+          <p class="journal-source">AJNR. American journal of neuroradiology</p>
+          <p>Low-frequency and severe hearing loss, peripheral vestibular dysfunction, and moderate to severe endolymphatic hydrops on delayed MRI favor Ménière disease; near-normal findings favor vestibular migraine; no single finding is diagnostic.</p>
+          <div class="card-footer">
+            <span class="tag">梅尼埃病</span><span class="tag">視神經髒腫</span><span class="tag">影像診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43119463/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Single‑cell RNA sequencing reveals microglial remodelling associated with the GLP‑1 receptor agonist exendin‑4 in noise‑induced tinnitus</h3>
+          <p class="journal-source">International journal of molecular medicine</p>
+          <p>Exendin-4 accelerated auditory threshold recovery and improved GPIAS performance; single-cell analysis revealed microglial state remodelling, increased IL-33, reduced NLRP3, and enhanced BDNF/NGF expression in auditory cortex.</p>
+          <div class="card-footer">
+            <span class="tag">神經調節</span><span class="tag">微glia重塑</span><span class="tag">單細胞測序</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43136033/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>COVID-19 Silently Affects Auditory Function</h3>
+          <p class="journal-source">International archives of otorhinolaryngology</p>
+          <p>Pure-tone audiometry showed no significant changes, but brainstem-evoked response audiometry revealed significant increase in III-to-V interpeak latencies at 3 months post-COVID-19, suggesting late auditory pathway effects.</p>
+          <div class="card-footer">
+            <span class="tag">COVID-19</span><span class="tag">聽覺晚期影響</span><span class="tag">腦幹誘發電位</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43129862/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚖️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The Relationship among Obesity, Intracranial Hypertension, and Cerebrospinal Fluid Leak</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America</p>
+          <p>Obesity is a key risk factor for both idiopathic intracranial hypertension and CSF leak; understanding nuanced presentation important for otolaryngologists evaluating pulsatile tinnitus and aural fullness.</p>
+          <div class="card-footer">
+            <span class="tag">肥胖</span><span class="tag">IIH</span><span class="tag">CSF leak</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42869734/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Papilledema as the Initial Manifestation of Styloidogenic Jugular Venous Compression Syndrome</h3>
+          <p class="journal-source">Asian journal of neurosurgery</p>
+          <p>Case suggests papilledema may represent early manifestation of SJVCS before intracranial hypertension symptoms; right styloidectomy resolved symptoms and papilledema.</p>
+          <div class="card-footer">
+            <span class="tag">頭腦水腫</span><span class="tag">頸椎</span><span class="tag">靜脈壓迫</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42857850/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Early improvement of headache and pulsatile tinnitus after transverse sinus stenting for symptomatic stenosis</h3>
+          <p class="journal-source">Journal of clinical neuroscience</p>
+          <p>Transverse venous sinus stenting significantly reduced venous pressure gradients and improved/pulsatile tinnitus in 90% of patients and headache in 72%, supporting VSS as a viable therapeutic option for symptomatic transverse sinus stenosis.</p>
+          <div class="card-footer">
+            <span class="tag"> pulsatile 耳鳴</span><span class="tag">血管 stenting</span><span class="tag">headache</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118809/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚖️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The Relationship among Obesity, Intracranial Hypertension, and Cerebrospinal Fluid Leak</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America</p>
+          <p>Obesity is a key risk factor for both idiopathic intracranial hypertension and CSF leak; understanding nuanced presentation important for otolaryngologists evaluating pulsatile tinnitus and aural fullness.</p>
+          <div class="card-footer">
+            <span class="tag">肥胖</span><span class="tag">IIH</span><span class="tag">CSF leak</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42869734/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">耳鳴機制</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">聲音治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:66%"></div></div>
+              <span class="topic-count">8</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經調節</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:58%"></div></div>
+              <span class="topic-count">7</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">影像診斷</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+              <span class="topic-count">6</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">流行病學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:41%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">梅尼埃病</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知行為治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">顳顎關節</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標誌物</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">人工智慧</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">耳鳴</span><span class="keyword">聽力損失</span><span class="keyword">神經調節</span><span class="keyword">流行病學</span><span class="keyword">聲音治療</span><span class="keyword">人工智慧</span><span class="keyword">影像診斷</span><span class="keyword">梅尼埃病</span><span class="keyword">tinnitus</span><span class="keyword">hyperacusis</span></div></div>
+
+  <div class="links-banner">
+    <div class="link-row">
+      <a href="https://www.leepsyclinic.com/" target="_blank">
+        <span class="link-icon">🏥</span>
+        <span class="link-text">李政洋身心診所首頁</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" target="_blank">
+        <span class="link-icon">📬</span>
+        <span class="link-text">訂閱電子報</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+    <div class="link-row">
+      <a href="https://buymeacoffee.com/CYlee" target="_blank">
+        <span class="link-icon">☕</span>
+        <span class="link-text">Buy Me a Coffee</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/tinnitus-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
