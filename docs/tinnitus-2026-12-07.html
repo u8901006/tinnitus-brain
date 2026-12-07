@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tinnitus Brain &middot; 耳鳴研究文獻日報 &middot; 2026年12月7日</title>
+<meta name="description" content="2026年12月7日 耳鳴研究文獻日報，由 AI 自動彙整 PubMed 最新耳鳴、聽覺神經科學論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .utility-reason { font-size: 12.5px !important; color: var(--accent) !important; opacity: 0.85; margin-top: 8px; }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 32px; animation: fadeUp 0.5s ease 0.3s both; }
+  .links-banner .link-row { display: flex; gap: 12px; margin-bottom: 10px; }
+  .links-banner a { flex: 1; display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 20px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .links-banner a:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .links-banner .link-icon { font-size: 24px; flex-shrink: 0; }
+  .links-banner .link-text { font-size: 14px; font-weight: 600; }
+  .links-banner .link-arrow { font-size: 16px; color: var(--accent); font-weight: 700; margin-left: auto; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .links-banner .link-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">👂</div>
+    <div class="header-text">
+      <h1>Tinnitus Brain &middot; 耳鳴研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月7日</span>
+        <span class="badge badge-count">📊 22 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻集中探討耳鳴病理生理機制（如神經炎症、微絡徵重塑）與臨床治療創新（AI診斷、鼻竇乾坤、前庭調節），特別是關於神經可塑性、生物標誌物以及血管/顱內壓對耳鳴的影響，顯示出從單純症狀管理向精準、多元科的轉變。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Somatosensory Tinnitus: Recent Evidence, Diagnostic Controversies, and Clinical Implications.</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America &middot; Somatosensory Tinnitus: Recent Evidence, Diagnostic Controversies, and Clinical Implications.</p>
+          <p>紐約頭顱頸外科學會雜誌綜述了體感性耳鳴的最新證據、診斷爭議與臨床意義，提出應將耳鳴視為 graded, multidimensional construct，強調結構化腦頸顎評估與個化多學科治療的重要性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">耳鳴患者，特別是體感性耳鳴</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">結構化腦頸顎評估與個化多學科治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳單一分類診斷方式</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">改善診斷精準度與治療效果</span></div>
+            </div>
+          <p class="utility-reason">💡 提供了實踐性的診斷流程與治療建議，直接關聯臨床決策與多學科協作。</p>
+          <div class="card-footer">
+            <span class="tag">耳鳴機制</span><span class="tag">體感耳鳴</span><span class="tag">顳顎關節</span><span class="tag">物理治療</span><span class="tag">多學科治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126795/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🤖</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>From Algorithmic Promise to Clinical Trust: Artificial Intelligence in Tinnitus Care.</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America &middot; From Algorithmic Promise to Clinical Trust: Artificial Intelligence in Tinnitus Care.</p>
+          <p>探討人工智慧從實驗室進入耳鳴照護的臨床準備度，提出臨床準備梯度 ladder，並對三個已發表模型（包括作者自身模型）進行風險偏差評估，提供醫療專業人員可即時使用的臨床紅旗警示。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">耳鳴患者與臨床醫護人員</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">人工智慧算法與臨床決策支援系統</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統臨床判斷</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">提升診斷與治療的臨床信任度與安全性</span></div>
+            </div>
+          <p class="utility-reason">💡 提供了評估 AI 臨床準備度的實用框架，幫助醫生快速識別高風險模型，具即用指導意義。</p>
+          <div class="card-footer">
+            <span class="tag">人工智慧</span><span class="tag">臨床決策支援</span><span class="tag">風險評估</span><span class="tag">數據模型</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126796/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>The auditory striatum in sensory gating and perceptual decision-making.</h3>
+          <p class="journal-source">Neuroscience and biobehavioral reviews &middot; The auditory striatum in sensory gating and perceptual decision-making.</p>
+          <p>綜述了聽覺腦溝的核心區域——聽覺丘腦的功能與連結，闡述其在感官過濾、時間處理與決策制定中的作用，並指出該區域功能紊亂可能與耳鳴等聽覺障礙有關。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">研究聽覺腦路徑的科學家與臨床研究者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">腦部功能連結與感官過濾機制研究</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統聽覺皮層研究</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">了解耳鳴病理生理機制的新腦基盤</span></div>
+            </div>
+          <p class="utility-reason">💡 層面屬於基礎研究，對臨床治療有啟發意義，但直接應用尚需時間。</p>
+          <div class="card-footer">
+            <span class="tag">聽覺神經科學</span><span class="tag">感官過濾</span><span class="tag">腦溝</span><span class="tag">Tinnitus</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42716330/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Safety and efficacy of SPI-1005 for prevention of tobramycin-induced ototoxicity in cystic fibrosis: A phase 2 trial.</h3>
+          <p class="journal-source">Journal of cystic fibrosis &middot; Safety and efficacy of SPI-1005 for prevention of tobramycin-induced ototoxicity in cystic fibrosis: A phase 2 trial.</p>
+          <p> SPI-1005 (含 ebselen) 在接受托布拉黴素治療的囊腫症患者中顯著降低感音神經性聽力損失與腎毒性，安全性良好，支持其作為保護性療法的進一步評估。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">囊腫症患者接受托布拉黴素治療</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">SPI-1005 口服藥物</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">安慰劑</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">減少聽力損失與腎毒性</span></div>
+            </div>
+          <p class="utility-reason">💡 具有明確的防止藥物引起聽力損失的臨床潛力，尤其對重複使用抗生素的患者。</p>
+          <div class="card-footer">
+            <span class="tag">聽力損失</span><span class="tag">藥物保護</span><span class="tag">生物標誌物</span><span class="tag"> ototoxicity</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43113436/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">⚡</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>In-Ear Transcranial Alternating Current Stimulation: Auditory Perception and Side Effects Depend on Electrode Montage, Frequency, and Direct Current-Offset.</h3>
+          <p class="journal-source">Neuromodulation &middot; In-Ear Transcranial Alternating Current Stimulation: Auditory Perception and Side Effects Depend on Electrode Montage, Frequency, and Direct Current-Offset.</p>
+          <p>pilot研究證實經皮內耳 tACS 可安全誘發聽覺感覺，且以 250-2000Hz 為佳，隨著直流電偏移磁碕感增加，但未引起嚴重不良事件，為發展非侵入性耳鳴治療裝置提供參數依據。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">健聽參與者（作為耳鳴治療前瞻性研究的基準）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">經皮內耳 tACS 電刺激</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無刺激或不同參數</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">確認安全刺激參數與聽覺感覺誘發能力</span></div>
+            </div>
+          <p class="utility-reason">💡 為未來患者治療提供參數藍圖，但仍在試驗階段，臨床應用需更多驗證。</p>
+          <div class="card-footer">
+            <span class="tag">神經調節</span><span class="tag">tACS</span><span class="tag">經皮刺激</span><span class="tag">耳鳴治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42573546/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🩺</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Model-Based Normal Tissue Complication Probability Comparison Between Proton and Photon Therapies for Brain Tumors Complying With Planning Study Guidelines.</h3>
+          <p class="journal-source">Advances in radiation oncology &middot; Model-Based Normal Tissue Complication Probability Comparison Between Proton and Photon Therapies for Brain Tumors Complying With Planning Study Guidelines.</p>
+          <p>模型比較質子與光子治療對腦腫瘤患者的正常組織併發症風險，證實質子治療可顯著降低白內障、記憶障礙、對側聽覺受損與響鈴的風險，顯示出潛在臨床效益。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">腦腫瘤患者接受放射治療</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">質子光束治療 (PBT)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">強化調幅放射治療 (IMRT)</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">降低正常組織併發症風險，特別是聽覺相關</span></div>
+            </div>
+          <p class="utility-reason">💡 為放射腫瘤科提供治療方案選擇參考，但屬模型預測而非臨床試驗證實。</p>
+          <div class="card-footer">
+            <span class="tag">放射治療</span><span class="tag">質子治療</span><span class="tag">聽力損失</span><span class="tag">正常組織併發症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42936426/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🎧</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Tinnitus Burden Predicts Domain-Specific Quality of Life After Cochlear Implantation.</h3>
+          <p class="journal-source">Otology & Neurotology &middot; Tinnitus Burden Predicts Domain-Specific Quality of Life After Cochlear Implantation.</p>
+          <p>研究證實人工內耳植入後 tinnitus 重症度下降，但持續的耳鳴負擔獨立預測多個質量生活域（特別是情緒域）的較差預後，提醒臨床醫生在評估人工內耳效果時須考慮耳鳴因素。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成人人工內耳接受者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">人工內耳植入手術</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">植入前狀態</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">預測植入後質量生活與情緒調適情況</span></div>
+            </div>
+          <p class="utility-reason">💡 直接關聯人工內耳臨床決策，有助於設定患者現實預期與多學科協作。</p>
+          <div class="card-footer">
+            <span class="tag">人工內耳</span><span class="tag">質量生活</span><span class="tag">情緒功能</span><span class="tag">Tinnitus</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42671881/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#8</span>
+            <span class="emoji-icon">👩‍⚕️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>Tinnitus, hyperacusis and somatic complaints in a diverse Norwegian clinical population: implications for assessment and rehabilitation.</h3>
+          <p class="journal-source">Annals of medicine &middot; Tinnitus, hyperacusis and somatic complaints in a diverse Norwegian clinical population: implications for assessment and rehabilitation.</p>
+          <p>在 144 名挪威 tinnitus 病人中，發現與 somatic complaints（頭痛、眩暈、顎關節功能障礙、頸部疼痛、疼痛症候群）顯著關聯，且與焦慮、抑鬱呈正相關，呼籲應采用多學科方法進行評估與復健。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">就診耳鼻喉或復健中心的 tinnitus 病人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">多學科評估與復健</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">單一專科治療</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">改善症狀管理與患者生活品質</span></div>
+            </div>
+          <p class="utility-reason">💡 直接反映臨床實務中常見的合併症群，指引多學科治療路徑。</p>
+          <div class="card-footer">
+            <span class="tag">體感 complain</span><span class="tag">焦慮</span><span class="tag">憂鬱</span><span class="tag">多學科復健</span><span class="tag">生活品質</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42402048/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>COVID-19 Silently Affects Auditory Function.</h3>
+          <p class="journal-source">International archives of otorhinolaryngology</p>
+          <p>COVID-19 大約不改變純音聽力閾值，但脳幹誘發聽覺閾值在第 3 個月顯著延遲，提醒須使用誘發電位檢測晚期聽覺變化。</p>
+          <div class="card-footer">
+            <span class="tag">COVID-19</span><span class="tag">聽覺功能</span><span class="tag">脳幹誘發電位</span><span class="tag">晚期影響</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43129862/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔌</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Sound-Paired Vagus Nerve Stimulation for Tinnitus: A Safety and Feasibility Trial.</h3>
+          <p class="journal-source">Neuromodulation</p>
+          <p>VNS 配對聲音治療安全可行，延遲聲音組別顯著減少耳鳴不快感、焦慮與睡眠困難，但 tinnitus loudness 無顯著差異。</p>
+          <div class="card-footer">
+            <span class="tag">Vagus 神經刺激</span><span class="tag">聲音配對</span><span class="tag">不快感</span><span class="tag">睡眠</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42730729/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>The impact of naringenin on social interaction deficits induced by a tinnitus model with respect to hippocampal BDNF and TrkB proteins expression.</h3>
+          <p class="journal-source">IBRO neuroscience reports</p>
+          <p>黃酮類化合物黃酮能改善 sals 诱導的社交互動缺損，透過恢復海馬體 BDNF/TrkB 信號通路，提供營養與藥理干預的潛在方向。</p>
+          <div class="card-footer">
+            <span class="tag">黃酮</span><span class="tag">BDNF</span><span class="tag">TrkB</span><span class="tag">社交記憶</span><span class="tag">tinnitus model</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43105840/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤖</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>From Algorithmic Promise to Clinical Trust: Artificial Intelligence in Tinnitus Care.</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America</p>
+          <p>同一篇文獻（PMID: 43126796），作為 top_picks 之外的補充，探討 AI 在耳鳴照護中的臨床準備度。</p>
+          <div class="card-footer">
+            <span class="tag">人工智慧</span><span class="tag">臨床決策支援</span><span class="tag">風險評估</span><span class="tag">數據模型</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43126796/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Clinical practice guidance for imaging selection in pulsatile tinnitus: an evidence-based expert consensus.</h3>
+          <p class="journal-source">European journal of radiology</p>
+          <p>針對脈動性耳鳴的影像檢查選擇提供循證專家共識，區分有比較文獻支持與專家共識的建議，旨在減少誤診與不必要成本。</p>
+          <div class="card-footer">
+            <span class="tag">脈動性耳鳴</span><span class="tag">影像檢查</span><span class="tag">共識指南</span><span class="tag">血管評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42880154/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦴</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Severity-Graded MRI-Detected TMJ Effusion Is Associated With Pain and Dysfunction in Temporomandibular Disorder Patients.</h3>
+          <p class="journal-source">Journal of oral rehabilitation</p>
+          <p>MRI 檢出的 TMJ 液體嚴重程度與疼痛強度、功能障礙顯著相關，劑量-反應關係明顯，提示顎關節液體積是 TMD 臨床評估的重要指標。</p>
+          <div class="card-footer">
+            <span class="tag">顎關節</span><span class="tag">MRI</span><span class="tag">液體嚴重程度</span><span class="tag">疼痛</span><span class="tag">功能障礙</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42499310/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌍</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Prevalence, Characteristics, and Associated Factors of Tinnitus in Lebanon, Jordan, and Syria: A Multinational Cross-Sectional Study.</h3>
+          <p class="journal-source">Journal of epidemiology and global health</p>
+          <p>中東地區耳鳴患病率高達 42.3%，主要為間歇性 whistle 聲，與女性、家族史、眩暈、聽力受損、先前耳部感染、抑鬱、高血壓、頭頸外傷與噪音暴露顯著相關。</p>
+          <div class="card-footer">
+            <span class="tag">流行病學</span><span class="tag">流行病</span><span class="tag">風險因子</span><span class="tag">地區差異</span><span class="tag">Tinnitus prevalence</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43123437/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥗</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Nutritional metabolism regulation combined with percutaneous vagus nerve stimulation for the treatment of chronic subjective tinnitus: clinical application of personalised incisional music combined with nutritional health.</h3>
+          <p class="journal-source">Archives of physiology and biochemistry</p>
+          <p>taVNS 配合個人化減音音樂訓練顯著改善慢性主觀性耳鳴，且安全性良好，營養代謝健康作為神經可塑性修復的代內環境具臨床推廣價值。</p>
+          <div class="card-footer">
+            <span class="tag">taVNS</span><span class="tag">個人化減音音樂</span><span class="tag">營養代謝</span><span class="tag">慢性耳鳴</span><span class="tag">神經可塑性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43142303/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Auditory cortical hemodynamic responses and their relationship to subjective tinnitus distress measured by functional near-infrared spectroscopy.</h3>
+          <p class="journal-source">PloS one</p>
+          <p>使用 fNIRS 發現 tinnitus 參與者在靜息狀態下預刺激腦血流動力學活動升高，與主觀不適感相關，提供客觀神經影像標記 tinnitus misery 的潛在生物標誌物。</p>
+          <div class="card-footer">
+            <span class="tag">fNIRS</span><span class="tag">腦血流動力學</span><span class="tag">主觀不適</span><span class="tag">生物標誌物</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43118205/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Single‑cell RNA sequencing reveals microglial remodelling associated with the GLP‑1 receptor agonist exendin‑4 in noise‑induced tinnitus.</h3>
+          <p class="journal-source">International journal of molecular medicine</p>
+          <p>EX-4 透過重塑微胶质体狀、增加 IL-33 並減少 NLRP3 表達，加速聽覺閾值復歇與改善 GPIAS 效能，展現 GLP-1 受體調節神經炎症於噪音誘發耳鳴的潛力。</p>
+          <div class="card-footer">
+            <span class="tag">單細胞測序</span><span class="tag">微胶质</span><span class="tag">神經炎症</span><span class="tag">GLP-1</span><span class="tag">噪音誘發耳鳴</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43136033/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚖️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The Relationship among Obesity, Intracranial Hypertension, and Cerebrospinal Fluid Leak.</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America</p>
+          <p>討論肥胖、特發性顱內高壓與腦脊液漏之間的病理生理關聯，強調肥胖作為 IIH 与 CSF leak 風險因子的核心角色。</p>
+          <div class="card-footer">
+            <span class="tag">肥胖</span><span class="tag">顱內高壓</span><span class="tag">CSF 漏</span><span class="tag">IIH</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42869734/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📡</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Hyperacusis and noise sensitivity: Empirical evidence for two distinct but overlapping constructs.</h3>
+          <p class="journal-source">Hearing research</p>
+          <p>證實 hyperacusis 與 noise sensitivity 雖有中度相關（ρ=.57 與 .42），但屬於概念、量測與經驃層面可區別的兩個不同構念。</p>
+          <div class="card-footer">
+            <span class="tag">Hyperacusis</span><span class="tag">Noise sensitivity</span><span class="tag">量尺</span><span class="tag">概念區別</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42887439/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎖️</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>Tinnitus among post-9/11 veterans: psychiatric comorbidity and associations with health and functional outcomes.</h3>
+          <p class="journal-source">European journal of psychotraumatology</p>
+          <p>戰後 9/11 老兵中耳鳴患病率 67.5%，與 PTSD 及 TBI 有高度併發，耳鳴在調整 PTSD 與 TBI 後，獨立預測 1.9-3% pain 與 functional impairment 的變異。</p>
+          <div class="card-footer">
+            <span class="tag">退伍軍人</span><span class="tag">PTSD</span><span class="tag">TBI</span><span class="tag">精神合併症</span><span class="tag">功能受損</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41746144/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Persistent Aural-Muscular Dysfunction Syndrome (PAMDS).</h3>
+          <p class="journal-source">The Laryngoscope</p>
+          <p>定義並提出持續性聽覺-肌功能症候群（PAMDS）的診斷準則，主要表現為持續性聽覺胀满，可能與顎肌神經肌功能障礙有關，CBT、藥物與物理治療可能有幫助。</p>
+          <div class="card-footer">
+            <span class="tag">PAMDS</span><span class="tag">持續性聽覺-肌功能症候群</span><span class="tag">顎關節</span><span class="tag">焦慮</span><span class="tag">物理治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43133962/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">耳鳴機制</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">認知行為治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">聽力損失</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:41%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">過敏性聽覺</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">恐音症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">正念</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">聲音治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">助聽器</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">耳蝸植入</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經調節</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">rTMS</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">tDCS</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">雙模態刺激</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">體感耳鳴</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">顳顎關節</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">頸椎</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">物理治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">焦慮症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失眠</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">創傷後壓力症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">營養</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">飲食</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">咖啡因</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">鎂</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">鋅</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">維生素</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">運動</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">身體活動</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">復健</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">流行病學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">職業噪音</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">退伍軍人</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生活品質</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">pulsatile耳鳴</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">客觀性耳鳴</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">兒少耳鳴</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">老年耳鳴</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">質性研究</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生活經驗</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">耳鳴</span><span class="keyword">神經調節</span><span class="keyword">AI</span><span class="keyword">顱內壓</span><span class="keyword">微環境</span><span class="keyword">生物標誌物</span><span class="keyword">流行病學</span><span class="keyword">臨床指南</span></div></div>
+
+  <div class="links-banner">
+    <div class="link-row">
+      <a href="https://www.leepsyclinic.com/" target="_blank">
+        <span class="link-icon">🏥</span>
+        <span class="link-text">李政洋身心診所首頁</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" target="_blank">
+        <span class="link-icon">📬</span>
+        <span class="link-text">訂閱電子報</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+    <div class="link-row">
+      <a href="https://buymeacoffee.com/CYlee" target="_blank">
+        <span class="link-icon">☕</span>
+        <span class="link-text">Buy Me a Coffee</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/tinnitus-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
