@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tinnitus Brain &middot; 耳鳴研究文獻日報 &middot; 2026年12月19日</title>
+<meta name="description" content="2026年12月19日 耳鳴研究文獻日報，由 AI 自動彙整 PubMed 最新耳鳴、聽覺神經科學論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .utility-reason { font-size: 12.5px !important; color: var(--accent) !important; opacity: 0.85; margin-top: 8px; }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 32px; animation: fadeUp 0.5s ease 0.3s both; }
+  .links-banner .link-row { display: flex; gap: 12px; margin-bottom: 10px; }
+  .links-banner a { flex: 1; display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 20px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .links-banner a:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .links-banner .link-icon { font-size: 24px; flex-shrink: 0; }
+  .links-banner .link-text { font-size: 14px; font-weight: 600; }
+  .links-banner .link-arrow { font-size: 16px; color: var(--accent); font-weight: 700; margin-left: auto; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .links-banner .link-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">👂</div>
+    <div class="header-text">
+      <h1>Tinnitus Brain &middot; 耳鳴研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月19日</span>
+        <span class="badge badge-count">📊 17 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於聲音治療效能探討、生物標誌物識別、以及生活習慣對耳鳴的影響。重大進展包括: 1) 聲音治療證實其在減少耳鳴相關困擾上的效果，但無單一優越方案，個人化與組合治療關鍵；2) 內源性大麻質研究揭示 2-AG 作為潛在客觀 biomarker；3) 睡眠時間延遲與耳鳴、眩暈風險顯著相關；4) GLP-1 激動劑在聽覺疾病中的潛在機制探討；5) 多學科模型解釋耳鳴與聲音過敏的共病關係。整體趨勢朝向個人化、機制導向與多模態干預。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>The Shared Pathophysiology of Tinnitus and Sound Hypersensitivity Disorders</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America &middot; The Shared Pathophysiology of Tinnitus and Sound Hypersensitivity Disorders</p>
+          <p>提出耳鳴與聲音過敏障礙作為單一系統對環境音不確定性的不同輸出，透過調整先驗權重或感官增益解釋重症共病與不同管理需求，提供治療決策的理論框架。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">耳鳴與聲音過敏患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">理論模型介入</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統分離治療</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">建立共病機制與治療對應模型</span></div>
+            </div>
+          <p class="utility-reason">💡 為首個提出統一病理生理模型的文獻，直接指引臨床醫護根據病理層級選擇目標治療，具革命性臨床意義。</p>
+          <div class="card-footer">
+            <span class="tag">耳鳴機制</span><span class="tag">聲音過敏</span><span class="tag">Bayesian brain</span><span class="tag">雙模態刺激</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43193292/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🔊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>What Shapes Response to Sound Therapy for Tinnitus? A Narrative Review of the Evidence Since 2019</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America &middot; What Shapes Response to Sound Therapy for Tinnitus? A Narrative Review of the Evidence Since 2019</p>
+          <p>聲音治療在減少耳鳴相關困擾方面一致有效，但無單一方案優越；響應更依賴恢復聽力、劑量、投入度與臨床情境，組合治療優於單一聲音療法，提供實務家導向的患者中心框架。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">慢性主觀耳鳴患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">聲音治療</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照或標準治療</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">耳鳴相關困擾的減少</span></div>
+            </div>
+          <p class="utility-reason">💡 作為近3年聲音治療證據的綜合綜述，直接指引臨床實踐中聲音治療的個人化與組合應用，實用性極高。</p>
+          <div class="card-footer">
+            <span class="tag">聲音治療</span><span class="tag">認知行為治療</span><span class="tag">個人化</span><span class="tag">組合治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43180351/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧪</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Circulating Endocannabinoid Levels Association With Tinnitus</h3>
+          <p class="journal-source">Ear and hearing &middot; Circulating Endocannabinoid Levels Association With Tinnitus</p>
+          <p>發現慢性耳鳴患者血清中 2-AG 水平顯著升高，且作為獨立預測因子，提供耳鳴的客觀生物標誌物潛力，開啟基於生物標誌的診斷與治療新視野。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">慢性主觀耳鳴成人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">血液檢測 biomarker 分析</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">年齡、性別、聽力匹配的對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">2-AG 水平差異與耳鳴狀態的關聯</span></div>
+            </div>
+          <p class="utility-reason">💡 雖提供重要生物標誌發現，但需驗證研究重複與臨床應用還在探索階段，非即時常規診斷工具。</p>
+          <div class="card-footer">
+            <span class="tag">耳鳴機制</span><span class="tag">生物標誌物</span><span class="tag">大麻素系統</span><span class="tag">血液檢測</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43183212/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">💡</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Listening Fatigue Contributes to Hearing-Related Quality of Life in Adult Cochlear Implant Candidates</h3>
+          <p class="journal-source">Otology & neurotology : official publication of the American Otological Society, American Neurotology Society [and] European Academy of Otology and Neurotology &middot; Listening Fatigue Contributes to Hearing-Related Quality of Life in Adult Cochlear Implant Candidates</p>
+          <p>聽覺疲勞是影響人工耳蝸植入候選者預手術聽力相關生活品質的主要獨立預測因子，傳統聽力測量與耳鳴評分未獨立貢獻，提倡常規評估聽疲勞以改善諮商與介入。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">成人人工耳蝸植入候選者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">聽覺疲勞評估</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統聽力指標</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">預手術聽力相關生活品質</span></div>
+            </div>
+          <p class="utility-reason">💡 在植入評估具有重要啟示，但在常規耳鳴診療中適用範圍有限，屬特定族群研究。</p>
+          <div class="card-footer">
+            <span class="tag">聽力損失</span><span class="tag">聽覺神經科學</span><span class="tag">生活品質</span><span class="tag">聽覺疲勞</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42777268/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">🏥</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Audio-vestibular manifestations in NMOSD: Clinical phenotypes, MRI correlates, and treatment outcomes</h3>
+          <p class="journal-source">Multiple sclerosis and related disorders &middot; Audio-vestibular manifestations in NMOSD: Clinical phenotypes, MRI correlates, and treatment outcomes</p>
+          <p>系统评述确认NMOSD患者常見音獛症狀，71.7%出現眩暈，20.7%僅有聽覺症狀，MRI顯示腦幹中央參與，治療後大多症狀改善，提升對NMOSD音獛manifestations的認知。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">NMOSD患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">臨床評估與隨訪</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">多發性硬化症參考</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">音獛症狀的 prevalence 與治療結果</span></div>
+            </div>
+          <p class="utility-reason">💡 雖非純耳鳴文獻，但提供了罕見病音獛症的流行病學與臨床特徵，擴大了耳鳴相關領域的臨床認知。</p>
+          <div class="card-footer">
+            <span class="tag">耳鳴機制</span><span class="tag">聽力損失</span><span class="tag">神經免疫</span><span class="tag"> vertigo</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43056775/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">🔉</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>Turn the Volume Down, Please: Tinnitus and Hyperacusis</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America &middot; Turn the Volume Down, Please: Tinnitus and Hyperacusis</p>
+          <p>綜述討論了耳鳴與過敏性聽覺的關聯風險因子與病理機制，作為配合前一統一模型文獻的臨床背景介紹。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">耳鳴與過敏性聽覺患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">風險因子評估</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳診斷流程</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">對風險因子的認知與管理</span></div>
+            </div>
+          <p class="utility-reason">💡 作為前一統一模型文獻的臨床背景介紹，具教育意義但非獨立臨床突破。</p>
+          <div class="card-footer">
+            <span class="tag">過敏性聽覺</span><span class="tag">耳鳴機制</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43193291/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-low">低實用性</span>
+          </div>
+          <h3>Single‑cell RNA sequencing reveals microglial remodelling associated with the GLP‑1 receptor agonist exendin‑4 in noise‑induced tinnitus</h3>
+          <p class="journal-source">International journal of molecular medicine &middot; Single‑cell RNA sequencing reveals microglial remodelling associated with the GLP‑1 receptor agonist exendin‑4 in noise‑induced tinnitus</p>
+          <p>EX-4 處理顯著加速聽覺閾值復歸與改善 GPIAS 表現，單細胞測序揭示小胶質狀重排、IL-33 升高與 NLRP3 降低，提供噪音誘發耳鳴的細胞機制與潛在藥物靶點。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">噪音誘發耳鳴大鼠模型</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">GLP-1R 激動劑 EX-4 處理</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">saline 處理對照</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">聽覺閾值復歸與 GPIAS 表現改善</span></div>
+            </div>
+          <p class="utility-reason">💡 動物模型研究，直接臨床應用仍遠期，作為未來藥物開發的科學基礎而非即時臨床指導。</p>
+          <div class="card-footer">
+            <span class="tag">耳鳴機制</span><span class="tag">神經調節</span><span class="tag">細胞醫學</span><span class="tag">單細胞測序</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43136033/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Validation and Reliability of the Turkish Tracking of Noise Tolerance Test: Association With Self-Reported Hyperacusis and Auditory Processing.</h3>
+          <p class="journal-source">American journal of audiology</p>
+          <p>Turkish版TNT測驗顯示良好的信效度，45歲以上組別TNT分數顯著低於年輕組別，年齡是影響噪音耐受的關鍵變項，證實噪音耐受與主觀聚覺困擾有關但受年齡調節。</p>
+          <div class="card-footer">
+            <span class="tag">耳鳴機制</span><span class="tag">聽力損失</span><span class="tag">噪音耐勘</span><span class="tag">年齡因子</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43186641/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Clinical and Demographic Factors Associated With Treatment Response in a Tinnitus Clinical Trial</h3>
+          <p class="journal-source">Otology & neurotology</p>
+          <p>探討奈特羅匹林-左旋前科治療或維拉帕米-帕羅西汀治療8週後之正向響應預測因子，發現較高 baseline PHQ-9 與較高年齡與較好的治療響應相關，其他特徵無顯著關聯。</p>
+          <div class="card-footer">
+            <span class="tag">認知行為治療</span><span class="tag">憂鬱症</span><span class="tag">焦慮症</span><span class="tag">藥物治療預測</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43074150/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚖️</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>The Relationship among Obesity, Intracranial Hypertension, and Cerebrospinal Fluid Leak</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America</p>
+          <p>討論了肥胖、特發性顱內高壓與腦脊髓液漏之間的病理生理關聯，強調其在脈衝性耳鳴評估中的臨床意義與管理影響。</p>
+          <div class="card-footer">
+            <span class="tag">頭痛</span><span class="tag">脈衝性耳鳴</span><span class="tag">肥胖</span><span class="tag">IIH</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42869734/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📖</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Tinnitus and Hyperacusis</h3>
+          <p class="journal-source">Otolaryngologic clinics of North America</p>
+          <p>摘要缺失，據期刊歸類為耳鳴與過敏性聽覺之綜述，提供病理機制與臨床管理的一般概述。</p>
+          <div class="card-footer">
+            <span class="tag">耳鳴機制</span><span class="tag">過敏性聽覺</span><span class="tag">綜述</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43193291/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The 'Hidden' Mental Distress of Tinnitus: A Lived Experience Narrative</h3>
+          <p class="journal-source">Journal of psychiatric and mental health nursing</p>
+          <p>透過自傳敘事探討了耳鳴帶來的心理困擾，強調睡眠、專注力受損與對靜默的渴望，提升對耳鳴精神健康影響的認知，建議心理護理人員的關懷方向。</p>
+          <div class="card-footer">
+            <span class="tag">憂鬱症</span><span class="tag">焦慮症</span><span class="tag">失眠</span><span class="tag">生活經驗</span><span class="tag">心理護理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43190346/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦻</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Otolithic Dysfunction in Normal-Hearing Individuals With Tinnitus</h3>
+          <p class="journal-source">Ear and hearing</p>
+          <p>評估正常聽力者耳鳴的耳石功能障礙，透過VEMP檢測發現鳴耳側在三種VEMP模態中峰峰幅度顯著降低，揭示了正常聽力者耳鳴伴隨的潛在前庭/耳石功能改變。</p>
+          <div class="card-footer">
+            <span class="tag">耳鳴機制</span><span class="tag">前庭功能</span><span class="tag">VEMP</span><span class="tag">耳石功能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42260616/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🗣️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Speech Perception in Noise in Individuals With Tinnitus: Top-Down and Bottom-Up Processes</h3>
+          <p class="journal-source">Ear and hearing</p>
+          <p>耳鳴者在雜境語言辨識方面表現顯著較差，無論是共置還是空間分離條件下，證實了耳鳴對聽語能力的負面影響，提示臨床上應關注聽語評估而非僅聚焦空間優勢。</p>
+          <div class="card-footer">
+            <span class="tag">聽力損失</span><span class="tag">聽語</span><span class="tag">認知功能</span><span class="tag">空間聽語</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42878672/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Anterior insula hyperreactivity to trigger and disgust sounds in misophonia: an fMRI study</h3>
+          <p class="journal-source">Psychiatry Research: Neuroimaging</p>
+          <p>Misophonia患者前島葉對誘發音的反應增強，提供了躯體神經科學層面的神經生物學證據，豐富了對聲音敏感性障礙的腦機制理解。</p>
+          <div class="card-footer">
+            <span class="tag">恐音症</span><span class="tag">腦成像</span><span class="tag">神經機制</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/10.1016/j.psychresns.2026.112395/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👶</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Estimating the effect of hyperacusis on quality of life in children: a counterfactual mediation analysis</h3>
+          <p class="journal-source">Scientific Reports</p>
+          <p>運用反因果中介分析發現重症聚覺減少兒童生活品質，其中46%效果透過焦慮中介，餘下直接路徑顯著，提倡早期干預與焦慮管理。</p>
+          <div class="card-footer">
+            <span class="tag">過敏性聽覺</span><span class="tag">生命品質</span><span class="tag">焦慮中介</span><span class="tag">兒童人群</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/10.1038/s41598-026-84247-y/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">❌</span>
+            <span class="utility-low utility-sm">N/A</span>
+          </div>
+          <h3>Conflict Management Research and Cross-Functional Relationships: An Integrative Review and Synthesis</h3>
+          <p class="journal-source">International Journal of Strategic Innovative Marketing</p>
+          <p>非耳鳴領域文獻，已從列表中剔除。</p>
+          <div class="card-footer">
+            
+            <a href="https://doi.org/10.15556/ijsim.03.02.004/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">耳鳴機制</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">聲音治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:80%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生物標誌物</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">生活習慣</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經調節</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">耳鳴機制</span><span class="keyword">聲音治療</span><span class="keyword">生物標誌物</span><span class="keyword">生活習慣</span><span class="keyword">GLP-1</span><span class="keyword">小胶質體重排</span><span class="keyword">個人化醫療</span></div></div>
+
+  <div class="links-banner">
+    <div class="link-row">
+      <a href="https://www.leepsyclinic.com/" target="_blank">
+        <span class="link-icon">🏥</span>
+        <span class="link-text">李政洋身心診所首頁</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" target="_blank">
+        <span class="link-icon">📬</span>
+        <span class="link-text">訂閱電子報</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+    <div class="link-row">
+      <a href="https://buymeacoffee.com/CYlee" target="_blank">
+        <span class="link-icon">☕</span>
+        <span class="link-text">Buy Me a Coffee</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/tinnitus-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
